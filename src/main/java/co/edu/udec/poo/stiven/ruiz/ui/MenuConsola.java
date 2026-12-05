@@ -243,7 +243,7 @@ public class MenuConsola {
         imprimirLista("8. ESCRUTINIOS", escrutinios);
         imprimirLista("9. DETALLE DE VOTOS POR CANDIDATO", detallesVotos);
     }
-    private  void imprimirLista(String titulo, List lista) {
+    private <T> void imprimirLista(String titulo, List<T> lista) {
         System.out.println("\n--- " + titulo + " (" + lista.size() + ") ---");
         if (lista.isEmpty()) {
             System.out.println("  (Sin registros)");
@@ -253,7 +253,7 @@ public class MenuConsola {
             }
         }
     }
-    private  T seleccionarDeLista(List lista, String mensaje) {
+    private <T> T seleccionarDeLista(List<T> lista, String mensaje) {
         System.out.println(mensaje);
         for (int i = 0; i < lista.size(); i++) {
             System.out.println("  [" + (i + 1) + "] " + lista.get(i).toString());
